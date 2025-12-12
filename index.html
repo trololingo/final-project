@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interview Project – English Level 1–3 (SDN)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interview project website for English Level 1–3 (SDN) at ITLA, created by John Marcos Pérez Cáceres." />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --card: #101427;
+      --accent: #00b4ff;
+      --accent-soft: rgba(0, 180, 255, 0.12);
+      --accent-strong: #00e0ff;
+      --text-main: #f5f7ff;
+      --text-muted: #a3acd4;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.6);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --transition-fast: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: radial-gradient(circle at top, #101635 0, #050816 55%, #02030a 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--accent-strong);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        120deg,
+        rgba(2, 8, 23, 0.96),
+        rgba(5, 18, 60, 0.96)
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 30% 0%, #ffffff 0, #c2e8ff 26%, #0a122a 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(0, 180, 255, 0.45);
+    }
+
+    .logo-circle img {
+      width: 80%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-text span:first-child {
+      font-size: 0.94rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #e2ecff;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-meta {
+      margin-left: auto;
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-meta strong {
+      color: #e8edff;
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+
+    .hero {
+      margin-top: 24px;
+      margin-bottom: 24px;
+      position: relative;
+      padding: 22px 18px 24px;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, #1f3a72 0, #050816 55%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(
+        circle at 0% -10%,
+        rgba(0, 221, 255, 0.22),
+        transparent 65%
+      );
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.2fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(3, 7, 18, 0.7);
+      color: var(--accent-strong);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      box-shadow: 0 0 16px rgba(0, 224, 255, 0.9);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, #ffffff, #b8e7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 40rem;
+    }
+
+    .hero-tagline {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #e2ecff;
+    }
+
+    .hero-badge-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(3, 7, 18, 0.72);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong {
+      color: #f5f7ff;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-card {
+      background: rgba(3, 7, 18, 0.86);
+      border-radius: 20px;
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+      font-size: 0.8rem;
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-card-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.8fr;
+      gap: 6px 12px;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+    }
+
+    .meta-value {
+      color: #f4f6ff;
+      font-weight: 500;
+    }
+
+    /* Sections */
+
+    section {
+      margin-bottom: 26px;
+    }
+
+    .section-card {
+      border-radius: var(--radius-lg);
+      background: rgba(3, 7, 18, 0.92);
+      border: 1px solid var(--border-soft);
+      padding: 18px 16px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-card.accent {
+      background: radial-gradient(circle at top, #0b192f, #050816);
+      border-color: rgba(0, 180, 255, 0.35);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d9e3ff;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .section-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section-body p + p {
+      margin-top: 8px;
+    }
+
+    /* Video */
+
+    .video-frame {
+      margin-top: 10px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      background: #000;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      border: none;
+      display: block;
+      aspect-ratio: 4 / 3;
+    }
+
+    .video-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Instructor note */
+
+    .note-callout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 180, 255, 0.6);
+      font-size: 0.86rem;
+      color: #e4f6ff;
+    }
+
+    .note-callout strong {
+      color: #ffffff;
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer span {
+      color: var(--accent-strong);
+    }
+
+    /* Scroll reveal animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      will-change: opacity, transform;
+    }
+
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: fadeInUp 0.7s var(--transition-fast) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Back to top */
+
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      border-radius: 999px;
+      padding: 9px 13px;
+      background: rgba(10, 22, 50, 0.92);
+      color: #e2ecff;
+      font-size: 0.78rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition:
+        opacity 0.2s ease-out,
+        transform 0.2s ease-out,
+        background 0.2s ease-out,
+        box-shadow 0.2s ease-out,
+        border-color 0.2s ease-out;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: rgba(15, 35, 80, 0.98);
+      border-color: rgba(0, 180, 255, 0.7);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .back-to-top-arrow {
+      font-size: 1rem;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .header-meta {
+        margin-left: 0;
+        text-align: left;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 18px 14px 18px;
+      }
+
+      .section-card {
+        padding: 14px 13px 15px;
+      }
+
+      .page-shell {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-circle">
+          <!-- ITLA logo file must be in the same folder as this HTML -->
+          <img src="itlalogo.png" alt="ITLA Logo" />
+        </div>
+        <div class="brand-text">
+          <span>Instituto Tecnológico de las Américas</span>
+          <span>English Interview Project · ITLA</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <strong>English Level 1–3 (SDN) – Blended</strong>
+        Term 2025-C-3 · Instructor: Pedro Sánchez Santana
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero -->
+    <section class="hero reveal">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Interview Project · English
+          </div>
+          <h1>
+            Interview with a Member of
+            <span>The Church of Jesus Christ of Latter-day Saints</span>
+          </h1>
+          <p class="hero-subtitle">
+            This single-page website presents the interview context and
+            supporting information for an oral English assignment conducted
+            with a member of The Church of Jesus Christ of Latter-day Saints
+            (often known as “Mormons”).
+          </p>
+          <p class="hero-tagline">
+            The focus of the project is to practice clear, respectful,
+            professional English while exploring the interviewee’s beliefs,
+            service, and daily life in the church. The guiding questions are
+            presented verbally within the video.
+          </p>
+          <div class="hero-badge-row">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              <strong>Student:</strong> John Marcos Pérez Cáceres
+            </div>
+            <div class="pill">
+              <span class="pill-dot"></span>
+              <strong>Course:</strong> English Level 1–3 (SDN)
+            </div>
+            <div class="pill">
+              <span class="pill-dot"></span>
+              <strong>Institution:</strong> ITLA
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="hero-card-title">Project Details</div>
+          <div class="meta-grid">
+            <div class="meta-label">Student Name</div>
+            <div class="meta-value">John Marcos Pérez Cáceres</div>
+
+            <div class="meta-label">Student ID</div>
+            <div class="meta-value">20252587</div>
+
+            <div class="meta-label">Institutional Email</div>
+            <div class="meta-value">20252587@itla.edu.do</div>
+
+            <div class="meta-label">Professor</div>
+            <div class="meta-value">Pedro Sánchez Santana</div>
+
+            <div class="meta-label">Course</div>
+            <div class="meta-value">English Level 1–3 (SDN) · Semi-presential</div>
+
+            <div class="meta-label">Term</div>
+            <div class="meta-value">2025-C-3</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Project description -->
+    <section class="section-card reveal">
+      <div class="section-header">
+        <h2 class="section-title">Project Overview</h2>
+        <span class="section-kicker">Context</span>
+      </div>
+      <div class="section-body">
+        <p>
+          As part of the English Level 1–3 (SDN) course at ITLA, students were
+          asked to conduct and record an interview in English. The objective
+          was to prepare a structured set of questions, interact respectfully
+          with the interviewee, and demonstrate spoken English in a real-world
+          situation.
+        </p>
+        <p>
+          For this project, I interviewed a member of
+          <strong>The Church of Jesus Christ of Latter-day Saints</strong>,
+          commonly referred to as a “Mormon.” A total of twenty guiding
+          questions were designed to explore faith, personal experience,
+          community service, and the role of religion in everyday life. These
+          questions are not listed in writing on this page; instead, they are
+          integrated and delivered verbally within the recorded interview.
+        </p>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section class="section-card reveal">
+      <div class="section-header">
+        <h2 class="section-title">Interview Video</h2>
+        <span class="section-kicker">Recording</span>
+      </div>
+      <div class="section-body">
+        <p>
+          Below is the video recording for the assignment. The interview was
+          conducted inside the church building, during a moment in which the
+          interviewee was simultaneously helping at the entrance and assisting
+          with the care of children. The prepared questions are asked and
+          answered orally throughout the video.
+        </p>
+
+        <div class="video-frame">
+          <!-- Embedded interview video -->
+          <iframe
+            src="https://drive.google.com/file/d/1eHav7-KaXnjF_4d36zGPk7p_l1F7zjgs/preview"
+            allow="autoplay"
+          ></iframe>
+        </div>
+        <p class="video-caption">
+          Interview project video – recorded on site at the church building.
+        </p>
+      </div>
+    </section>
+
+    <!-- Instructor note -->
+    <section class="section-card accent reveal">
+      <div class="section-header">
+        <h2 class="section-title">Note to the Professor</h2>
+        <span class="section-kicker">Respectful explanation</span>
+      </div>
+      <div class="section-body">
+        <p>
+          Dear Professor Pedro Sánchez Santana,
+        </p>
+        <p>
+          I would like to respectfully explain two important aspects of this
+          interview assignment:
+        </p>
+        <div class="note-callout">
+          <p>
+            <strong>1. Interview conditions:</strong> The person I interviewed
+            was serving as a porter at the church entrance and, at the same
+            time, helping to look after children during the activity. Because of
+            these responsibilities, the available time was limited and it was
+            not possible to ask and develop all twenty prepared questions with
+            the level of depth originally planned.
+          </p>
+          <p style="margin-top: 8px;">
+            <strong>2. Voice and audio:</strong> During the recording I was
+            experiencing throat discomfort and a sore throat. For this reason my
+            voice sounds low and, in some parts of the video, it may be
+            difficult to hear me clearly. Even so, I made an effort to complete
+            the assignment and speak as clearly and respectfully as possible in
+            English.
+          </p>
+        </div>
+        <p style="margin-top: 10px;">
+          I appreciate your understanding regarding these circumstances and I
+          remain committed to improving my spoken English and my ability to
+          communicate professionally in real-life situations.
+        </p>
+        <p style="margin-top: 8px;">
+          Sincerely,<br />
+          <strong>John Marcos Pérez Cáceres</strong><br />
+          Student ID: 20252587 · English Level 1–3 (SDN)
+        </p>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <p>
+        Interview project website created by
+        <span>John Marcos Pérez Cáceres (20252587)</span> for
+        <span>English Level 1–3 (SDN)</span> at ITLA.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <span class="back-to-top-arrow">↑</span>
+    Top
+  </button>
+
+  <script>
+    // Scroll reveal
+    const revealElements = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.18,
+      }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Back to top button
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 260) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
